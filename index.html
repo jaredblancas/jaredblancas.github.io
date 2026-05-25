@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jared Blancas Rivera — Data Lead Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #080C14;
+    --surface:   #0D1320;
+    --surface2:  #111828;
+    --border:    rgba(255,255,255,0.07);
+    --accent:    #3B82F6;
+    --accent2:   #06B6D4;
+    --gold:      #F59E0B;
+    --text:      #E8EDF5;
+    --muted:     #6B7A99;
+    --dim:       #3D4A63;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GLOW ── */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-1 {
+    width: 600px; height: 600px;
+    background: rgba(59,130,246,0.08);
+    top: -200px; right: -100px;
+  }
+  .glow-2 {
+    width: 400px; height: 400px;
+    background: rgba(6,182,212,0.06);
+    bottom: 100px; left: -100px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,12,20,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .name-accent { color: var(--accent); }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 600px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-subtitle strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── KPI ROW ── */
+  .kpi-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 140px;
+  }
+
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .kpi-value {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .kpi-value span { color: var(--accent); }
+
+  .kpi-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    line-height: 1.4;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── CTA BUTTONS ── */
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(59,130,246,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--accent2);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    border: 1px solid rgba(6,182,212,0.3);
+    transition: all 0.2s;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-download:hover {
+    background: rgba(6,182,212,0.08);
+    border-color: var(--accent2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(6,182,212,0.15);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    line-height: 1.1;
+  }
+
+  /* ── PERFIL ── */
+  .perfil-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #B0BDD4;
+    max-width: 720px;
+  }
+
+  .perfil-text .highlight {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .perfil-text .metric {
+    color: var(--accent2);
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── STACK ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .stack-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .stack-card:hover {
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-2px);
+  }
+
+  .stack-card-label {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.15);
+    color: #93C5FD;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .tag.cyan {
+    background: rgba(6,182,212,0.08);
+    border-color: rgba(6,182,212,0.15);
+    color: #67E8F9;
+  }
+
+  .tag.gold {
+    background: rgba(245,158,11,0.08);
+    border-color: rgba(245,158,11,0.15);
+    color: #FCD34D;
+  }
+
+  /* ── EXPERIENCIA ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 40px;
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: -40px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+
+  .exp-item:last-child::before { display: none; }
+
+  .exp-dot {
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(59,130,246,0.5);
+  }
+
+  .exp-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    color: #8A96B0;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: #A0AABF;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '▪';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  .exp-bullets li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .exp-bullets li .num {
+    color: var(--accent2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+  }
+
+  /* ── LOGROS ── */
+  .logros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .logro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .logro-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59,130,246,0.25);
+  }
+
+  .logro-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(0deg, rgba(59,130,246,0.04), transparent);
+  }
+
+  .logro-metric {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logro-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .logro-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── EDUCACIÓN ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: rgba(59,130,246,0.25); }
+
+  .edu-degree {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .edu-period {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.2);
+    color: var(--accent2);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── CONTACTO ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 560px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(59,130,246,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-info { display: flex; flex-direction: column; }
+  .contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-value { font-size: 13px; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 0 20px; }
+    .hero { padding-top: 80px; }
+    .kpi-row { gap: 12px; }
+    .kpi { padding: 16px 20px; }
+    .kpi-value { font-size: 28px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .logros-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── THEME TOGGLE SWITCH ── */
+  .theme-switch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .theme-switch-icon {
+    font-size: 14px;
+    line-height: 1;
+    user-select: none;
+    transition: opacity 0.2s;
+  }
+
+  .theme-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+  }
+
+  .theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .theme-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid var(--border);
+    transition: background 0.25s, border-color 0.25s;
+  }
+
+  .theme-switch input:checked + .theme-switch-track {
+    background: rgba(29,78,216,0.12);
+    border-color: rgba(29,78,216,0.2);
+  }
+
+  .theme-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .theme-switch input:checked ~ .theme-switch-thumb {
+    transform: translateX(20px);
+  }
+
+  @media (max-width: 768px) {
+    .theme-switch-wrap { display: none; }
+  }
+
+  /* ── LIGHT MODE OVERRIDES ── */
+  body.light-mode {
+    --bg:        #F8FAFD;
+    --surface:   #FFFFFF;
+    --surface2:  #F1F5FB;
+    --border:    rgba(30,64,175,0.10);
+    --accent:    #1D4ED8;
+    --accent2:   #0891B2;
+    --gold:      #D97706;
+    --text:      #0F172A;
+    --muted:     #64748B;
+    --dim:       #94A3B8;
+  }
+
+  body.light-mode .stack-card,
+  body.light-mode .logro-card,
+  body.light-mode .edu-card,
+  body.light-mode .kpi,
+  body.light-mode .contact-item {
+    box-shadow: 0 2px 8px rgba(29,78,216,0.06);
+  }
+
+  body.light-mode nav {
+    background: rgba(248,250,253,0.92);
+  }
+
+  body.light-mode .perfil-text {
+    color: #334155;
+  }
+
+  body.light-mode .exp-desc {
+    color: #64748B;
+  }
+
+  body.light-mode .exp-bullets li {
+    color: #475569;
+  }
+
+  body.light-mode .tag {
+    background: rgba(29,78,216,0.06);
+    border-color: rgba(29,78,216,0.14);
+    color: #1D4ED8;
+  }
+
+  body.light-mode .tag.cyan {
+    background: rgba(8,145,178,0.07);
+    border-color: rgba(8,145,178,0.16);
+    color: #0E7490;
+  }
+
+  body.light-mode .tag.gold {
+    background: rgba(217,119,6,0.07);
+    border-color: rgba(217,119,6,0.16);
+    color: #92400E;
+  }
+
+  body.light-mode body::before {
+    opacity: 0.15;
+  }
+
+  body.light-mode body::after {
+    background-image:
+      linear-gradient(rgba(29,78,216,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,78,216,0.05) 1px, transparent 1px);
+  }
+
+  body.light-mode .exp-dot {
+    box-shadow: 0 0 12px rgba(29,78,216,0.25);
+  }
+
+  body.light-mode .btn-primary:hover {
+    box-shadow: 0 8px 24px rgba(29,78,216,0.22);
+  }
+
+  @media (max-width: 768px) {
+    .theme-toggle {
+      bottom: 20px;
+      right: 20px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JBR<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#logros">Logros</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <label class="theme-switch-wrap" title="Cambiar tema">
+    <span class="theme-switch-icon" id="iconMoon">🌙</span>
+    <label class="theme-switch">
+      <input type="checkbox" id="themeToggle">
+      <div class="theme-switch-track"></div>
+      <div class="theme-switch-thumb"></div>
+    </label>
+    <span class="theme-switch-icon" id="iconSun">☀️</span>
+  </label>
+</nav>
+
+<!-- HERO -->
+<div class="wrapper">
+  <section class="hero">
+    <div class="hero-tag">Disponible · Madrid, España</div>
+    <h1>Jared<br><span class="name-accent">Blancas</span><br>Rivera</h1>
+    <p class="hero-subtitle">
+      <strong>Data Lead Analytics</strong> · Traduzco negocio en datos<br>y datos en decisiones que mueven organizaciones.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-value">5<span>+</span></div>
+        <div class="kpi-label">Años en Analytics & BI</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">30<span>+</span></div>
+        <div class="kpi-label">Dashboards entregados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">94<span>%</span></div>
+        <div class="kpi-label">Reducción en tiempo de análisis ejecutivo</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">+40</div>
+        <div class="kpi-label">Usuarios directivos impactados</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:jared.blancas0309@gmail.com" class="btn-primary">
+        ✉ Contactar ahora
+      </a>
+      <a href="https://www.linkedin.com/in/jared-blancas-rivera-37a874170" target="_blank" class="btn-secondary">
+        in LinkedIn
+      </a>
+      <a href="CV Jared Blancas Rivera.pdf" download class="btn-download">
+        ↓ Descargar CV
+      </a>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <div class="section-label reveal">// perfil profesional</div>
+    <h2 class="section-title reveal">Del dato disperso<br>a la decisión clara</h2>
+    <p class="perfil-text reveal">
+      Toda empresa llega a un punto en el que los reportes ya no son suficientes. Hay ventas por un lado,
+      inventarios por otro, archivos de Excel que nadie quiere tocar, dashboards que no responden las preguntas
+      correctas y decisiones importantes que no pueden esperar.<br><br>
+      <span class="highlight">Ahí es donde entro yo.</span><br><br>
+      Mi trabajo consiste en entender qué está pasando dentro del negocio, ordenar la información y convertirla
+      en soluciones que permitan decidir con claridad. He trabajado con laboratorios farmacéuticos,
+      empresas distribuidoras y operaciones comerciales integrando datos de sistemas ERP, CRM, Excel, data de cadenas de retail, auditorías externas y distribuidores mayoristas.<br><br>
+      No construyo herramientas para que <em>"se vean bien"</em>. Las diseño para que dirección, equipos comerciales
+      y áreas operativas puedan usarlas, confiar en ellas y actuar con mayor velocidad.<br><br>
+      Actualmente curso el <span class="highlight">Máster en Business Analytics e Inteligencia Artificial en Madrid</span>,
+      fortaleciendo mi enfoque hacia soluciones donde la analítica, la automatización y la IA aplicada
+      generen impacto real en el negocio.
+    </p>
+  </section>
+
+  <!-- LOGROS -->
+  <section id="logros">
+    <div class="section-label reveal">// impacto medible</div>
+    <h2 class="section-title reveal">Resultados que<br>definen mi trabajo</h2>
+    <div class="logros-grid">
+      <div class="logro-card reveal">
+        <div class="logro-metric">94%</div>
+        <div class="logro-title">Reducción en tiempo de reporteo</div>
+        <div class="logro-desc">Migré el ecosistema de reporteo manual para un CEO de 8 horas a 30 minutos con Power BI centralizado.</div>
+      </div>
+      <div class="logro-card reveal">
+        <div class="logro-metric">50%</div>
+        <div class="logro-title">PDV sin cobertura comercial detectados</div>
+        <div class="logro-desc">Analicé 39,378 puntos de venta identificando que la mitad no recibía visita comercial — oportunidad presentada ante Dirección Comercial.</div>
+      </div>
+      <div class="logro-card reveal">
+        <div class="logro-metric">+40</div>
+        <div class="logro-title">Directivos impactados por mis soluciones</div>
+        <div class="logro-desc">A lo largo de mi trayectoria he presentado resultados y dado visibilidad estratégica a CEOs, Directores Comerciales, Gerentes Divisionales y Gerentes Regionales en distintas organizaciones.</div>
+      </div>
+      <div class="logro-card reveal">
+        <div class="logro-metric">+30</div>
+        <div class="logro-title">Fuentes de datos integradas</div>
+        <div class="logro-desc">A lo largo de mi trayectoria he integrado fuentes de ERP, CRM, auditorías externas, retail, mayoristas, APIs y bases SQL en modelos semánticos unificados.</div>
+      </div>
+      <div class="logro-card reveal">
+        <div class="logro-metric">40%</div>
+        <div class="logro-title">Reducción en tiempos de entrega</div>
+        <div class="logro-desc">Optimización logística con rediseño de rutas que también generó un ahorro del 22% en combustible.</div>
+      </div>
+      <div class="logro-card reveal">
+        <div class="logro-metric">95%</div>
+        <div class="logro-title">Reducción de errores de datos</div>
+        <div class="logro-desc">Sistema de normalización en Access (SQL + VBA) para inventarios mayoristas que eliminó errores de carga.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="section-label reveal">// trayectoria</div>
+    <h2 class="section-title reveal">Experiencia<br>profesional</h2>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">NOV. 2023 — ACTUALIDAD · 2 años 7 meses</div>
+      <div class="exp-title">Consultor de Data Analytics & Project Lead</div>
+      <div class="exp-company">Autónomo — Consultoría BI, Datos e IA · Madrid / Ciudad de México</div>
+      <div class="exp-desc">Diseño e implementación de ecosistemas de datos, BI e IA para clientes en sector farmacéutico, distribución y logística.</div>
+      <ul class="exp-bullets">
+        <li><strong>Laboratorio farmacéutico — Gestión operativa:</strong> Migré <span class="num">12 archivos dispersos</span> a modelo semántico centralizado en Power BI — eliminando el <span class="num">100%</span> del trabajo manual de consolidación para 4 directivos.</li>
+        <li><strong>Cobertura comercial farmacéutica:</strong> Analicé <span class="num">39,378 puntos de venta</span> detectando que el <span class="num">50.2%</span> no recibía visitas y <span class="num">29,668 PDV (43%)</span> carecían de producto — presentado ante Dirección Comercial.</li>
+        <li><strong>Inteligencia de mercado (contrato formal):</strong> Integré <span class="num">17 fuentes</span> y entregué <span class="num">16 dashboards ejecutivos</span> para seguimiento de market share y <span class="num">~1,200 representantes</span> comerciales.</li>
+        <li><strong>Canal mayorista:</strong> Automaticé consolidación quincenal de 4 distribuidores — visión unificada para <span class="num">43 usuarios directivos</span>.</li>
+        <li><strong>Optimización logística:</strong> Reducción del <span class="num">40%</span> en tiempos de entrega y ahorro del <span class="num">22%</span> en combustible.</li>
+        <li><strong>Automatización con IA:</strong> <span class="num">15 flujos</span> con n8n, Make, OpenAI y Claude API para limpieza de datos, reportes y alertas operativas.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">MAR. 2023 — NOV. 2023 · 9 meses</div>
+      <div class="exp-title">Ingeniero de Business Intelligence</div>
+      <div class="exp-company">Laboratorios Senosiain S.A. de C.V. · Ciudad de México</div>
+      <div class="exp-desc">Responsable del área de BI. Lideré la modernización analítica completa, coordinando 3 personas e interlocutando directamente con CEO y Dirección Comercial.</div>
+      <ul class="exp-bullets">
+        <li><strong>Transformación digital 0 → Power BI:</strong> Reduje el tiempo de reporteo del CEO de <span class="num">8 horas a 30 minutos</span> — mejora del <span class="num">94%</span>.</li>
+        <li><strong>Modelado semántico avanzado:</strong> Star schema, RLS, grupos de cálculo y DAX avanzado integrando finanzas, ventas, contabilidad y RR.HH.</li>
+        <li><strong>Gobierno del dato:</strong> Estándares de calidad y validación para todos los dashboards ejecutivos de la organización.</li>
+        <li><strong>Liderazgo técnico:</strong> Interlocutor principal entre negocio y datos ante CEO y Dirección Comercial.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">DIC. 2022 — MAR. 2023 · 4 meses</div>
+      <div class="exp-title">Jefe de CRM / Analista de Inteligencia Comercial</div>
+      <div class="exp-company">Laboratorios Senosiain S.A. de C.V. · Ciudad de México</div>
+      <ul class="exp-bullets">
+        <li><strong>CRM analítico:</strong> Base comercial con CloseUp para seguimiento de <span class="num">~1,200 representantes</span> de ventas nacionales.</li>
+        <li><strong>Infraestructura de datos:</strong> Creación, normalización y administración de bases de datos nacionales de clientes, productos y territorios.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">JUN. 2022 — DIC. 2022 · 7 meses</div>
+      <div class="exp-title">Analista de Ventas & Datos</div>
+      <div class="exp-company">Laboratorios Senosiain S.A. de C.V. · Ciudad de México</div>
+      <ul class="exp-bullets">
+        <li><strong>ETL & normalización:</strong> Sistema en Access (SQL + VBA) que redujo en <span class="num">95%</span> los errores de carga de inventarios mayoristas.</li>
+        <li><strong>Dashboards operativos:</strong> Paneles en Excel para análisis de inventario para Gerentes Nacionales de Ventas.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-period">DIC. 2019 — ENE. 2022 · 2 años 2 meses</div>
+      <div class="exp-title">Founder & CEO</div>
+      <div class="exp-company">VRead · Ciudad de México</div>
+      <ul class="exp-bullets">
+        <li>Dirigí equipo multidisciplinar en desarrollo de software de realidad virtual gestionando presupuesto, roadmap y estrategia de go-to-market.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-label reveal">// stack técnico</div>
+    <h2 class="section-title reveal">Herramientas &<br>tecnologías</h2>
+    <div class="stack-grid">
+      <div class="stack-card reveal">
+        <div class="stack-card-label">Power BI & DAX</div>
+        <div class="stack-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX Avanzado</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">Star Schema</span>
+          <span class="tag">RLS</span>
+          <span class="tag">Grupos de Cálculo</span>
+          <span class="tag">Power BI Service</span>
+        </div>
+      </div>
+      <div class="stack-card reveal">
+        <div class="stack-card-label">Datos & ETL</div>
+        <div class="stack-tags">
+          <span class="tag cyan">SQL Server</span>
+          <span class="tag cyan">Python</span>
+          <span class="tag cyan">Pandas</span>
+          <span class="tag cyan">Azure SQL</span>
+          <span class="tag cyan">Blob Storage</span>
+          <span class="tag cyan">PostgreSQL</span>
+          <span class="tag cyan">VBA</span>
+          <span class="tag cyan">Access</span>
+        </div>
+      </div>
+      <div class="stack-card reveal">
+        <div class="stack-card-label">IA & Automatización</div>
+        <div class="stack-tags">
+          <span class="tag gold">n8n</span>
+          <span class="tag gold">Make</span>
+          <span class="tag gold">OpenAI API</span>
+          <span class="tag gold">Claude API</span>
+          <span class="tag gold">Prompt Engineering</span>
+          <span class="tag gold">Agentes IA</span>
+          <span class="tag gold">ML</span>
+        </div>
+      </div>
+      <div class="stack-card reveal">
+        <div class="stack-card-label">Inteligencia Comercial</div>
+        <div class="stack-tags">
+          <span class="tag">IQVIA</span>
+          <span class="tag">CloseUp</span>
+          <span class="tag">Market Share</span>
+          <span class="tag">CRM Analítico</span>
+          <span class="tag">Gobierno del Dato</span>
+          <span class="tag">Calidad del Dato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCACIÓN -->
+  <section id="educacion">
+    <div class="section-label reveal">// formación</div>
+    <h2 class="section-title reveal">Educación</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">Máster en Business Analytics e Inteligencia Artificial</div>
+        <div class="edu-school">Inesdi Business Techschool (INESDI + UNIE)</div>
+        <div class="edu-period">OCT. 2025 — EN CURSO · Madrid, España</div>
+        <div class="edu-badge">En curso</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Grado en Ingeniería en Sistemas Computacionales</div>
+        <div class="edu-school">Universidad del Valle de México (UVM)</div>
+        <div class="edu-period">AGO. 2018 — DIC. 2022 · Ciudad de México</div>
+        <div class="edu-badge">Titulado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-label reveal">// contacto</div>
+    <h2 class="section-title reveal">¿Hablamos?</h2>
+    <a href="CV Jared Blancas Rivera.pdf" download class="btn-download reveal" style="margin-bottom:32px; width:fit-content;">
+      ↓ Descargar CV en PDF
+    </a>
+    <div class="contact-grid">
+      <a href="mailto:jared.blancas0309@gmail.com" class="contact-item reveal">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">jared.blancas0309@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+34662443110" class="contact-item reveal">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <span class="contact-label">Teléfono</span>
+          <span class="contact-value">+34 662 443 110</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/jared-blancas-rivera-37a874170" target="_blank" class="contact-item reveal">
+        <div class="contact-icon">in</div>
+        <div class="contact-info">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">jared-blancas-rivera</span>
+        </div>
+      </a>
+      <div class="contact-item reveal" style="cursor:default;">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <span class="contact-label">Ubicación</span>
+          <span class="contact-value">Madrid, España</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 Jared Blancas Rivera · Data Lead Analytics · Madrid</p>
+</footer>
+
+
+
+
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--text)' : '';
+    });
+  });
+
+  // Theme toggle — ALWAYS starts DARK
+  const themeCheckbox = document.getElementById('themeToggle');
+
+  function applyTheme(isLight) {
+    document.body.classList.toggle('light-mode', isLight);
+    themeCheckbox.checked = isLight;
+  }
+
+  // Force dark on every load — ignore any saved preference
+  localStorage.setItem('theme', 'dark');
+  applyTheme(false);
+
+  themeCheckbox.addEventListener('change', () => {
+    const isLight = themeCheckbox.checked;
+    applyTheme(isLight);
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+</script>
+</body>
+</html>
